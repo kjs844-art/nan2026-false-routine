@@ -7,6 +7,7 @@
 | 플레이 가능한 웹 빌드 | `./false-routine-web-build.zip` / [공개 플레이 링크](https://kjs844-art.github.io/nan2026-false-routine/) | 빌드·공개 링크 완주 검증 완료 |
 | 시연 영상 | `./false-routine-demo-60s.mp4` | 59.27초, 완주 성공 화면 검증 완료 |
 | 게임 소개서 | `01_GAME_INTRO.md` | 준비 완료 |
+| 한 페이지 게임 소개서 | `NAN2026_False_Routine_Game_Introduction.pdf` | A4 PDF 준비 완료 |
 | AI 활용 기술 문서 | `02_AI_TECHNICAL_NOTE.md` | 준비 완료 |
 | 개인 역할 기술서 | `03_SOLO_ROLE.md` | 준비 완료 |
 
