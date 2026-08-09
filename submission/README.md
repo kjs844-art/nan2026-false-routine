@@ -10,6 +10,7 @@
 | 한 페이지 게임 소개서 | `NAN2026_False_Routine_Game_Introduction.pdf` | A4 PDF 준비 완료 |
 | AI 활용 기술 문서 | `02_AI_TECHNICAL_NOTE.md` | 준비 완료 |
 | 개인 역할 기술서 | `03_SOLO_ROLE.md` | 준비 완료 |
+| 최종 접수 체크리스트 | `04_FORM_CHECKLIST.md` | 준비 완료 |
 
 참고용 원본 녹화는 `false-routine-demo-passed.webm`이며, 제출용 MP4는 같은 완주 영상을 59초로 읽기 쉽게 늘린 버전이다. 성공 화면 스틸은 `demo-win-approved.png`에 있다.
 
