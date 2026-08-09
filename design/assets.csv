@@ -1,0 +1,11 @@
+id,role,type,description,size/ratio,style line ref,source
+museum-grid,playfield background,procedural vector,near-black museum floor grid with rooms and walls,16:9,STYLE_FORMULA,generate
+player,player marker,procedural vector,warm ivory infiltrator marker with cyan edge light,1:1,STYLE_FORMULA,generate
+guard,enemy marker,procedural vector,magenta security drone with amber search core,1:1,STYLE_FORMULA,generate
+core,objective pickup,procedural vector,glowing cyan memory core sealed in a vault,1:1,STYLE_FORMULA,generate
+exit,objective marker,procedural vector,cyan extraction gate with chevron light,1:1,STYLE_FORMULA,generate
+decoy,player ability marker,procedural vector,orange false-footprint beacon with scan ripple,1:1,STYLE_FORMULA,generate
+prediction,ai prediction overlay,procedural vector,amber prediction target footprint with probability ring,1:1,STYLE_FORMULA,generate
+vision,guard danger overlay,procedural vector,magenta line-of-sight beam with low-opacity scan texture,16:9,STYLE_FORMULA,generate
+hud,dom HUD,css interface,cyan and magenta monospace surveillance console with compact status chips,16:9,STYLE_FORMULA,generate
+ui-sfx,interaction feedback,web audio oscillator,short synthesized step alert and success tones,1:1,STYLE_FORMULA,generate

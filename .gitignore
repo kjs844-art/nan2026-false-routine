@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.vite/
+*.log
+qa-*.png
+submission/*.zip
+submission/*.mp4
+submission/*.webm
+submission/*.png
