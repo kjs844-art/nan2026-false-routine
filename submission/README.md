@@ -4,7 +4,7 @@
 
 | 산출물 | 현재 위치 | 상태 |
 |---|---|---|
-| 플레이 가능한 웹 빌드 | `./false-routine-web-build.zip` | 빌드 완료 |
+| 플레이 가능한 웹 빌드 | `./false-routine-web-build.zip` / [공개 플레이 링크](https://kjs844-art.github.io/nan2026-false-routine/) | 빌드·공개 링크 완주 검증 완료 |
 | 시연 영상 | `./false-routine-demo-60s.mp4` | 59.27초, 완주 성공 화면 검증 완료 |
 | 게임 소개서 | `01_GAME_INTRO.md` | 준비 완료 |
 | AI 활용 기술 문서 | `02_AI_TECHNICAL_NOTE.md` | 준비 완료 |
