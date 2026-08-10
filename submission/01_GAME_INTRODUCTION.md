@@ -70,15 +70,15 @@ AI는 진범을 자동으로 알려 주지 않습니다. 플레이어가 증거�
 
 | 항목 | 링크 |
 |---|---|
-| 웹 플레이 링크 | 최종 GitHub Pages 배포 후 기입 |
-| 전체 소스 코드 | 최종 GitHub 공개 저장소 링크 기입 |
-| 30–60초 실제 플레이 영상 | 최종 YouTube 공개 또는 일부공개 링크 기입 |
+| 웹 플레이 링크 | https://kjs844-art.github.io/nan2026-false-routine/ |
+| 전체 소스 코드 | https://github.com/kjs844-art/nan2026-false-routine |
+| 30–60초 실제 플레이 영상 | https://youtu.be/nX4Qpgd05dY |
 
 ## 기술 환경 및 권리
 
 - Phaser 3 + TypeScript + Vite 기반 브라우저 게임
 - 별도 설치, 유료 라이선스, 외부 AI API, 계정 키가 필요하지 않음
-- 캐릭터·배경·증거·UI·효과음은 코드 기반 벡터 도형과 Web Audio API로 제작
+- 캐릭터·배경·증거·UI는 코드 기반 벡터 도형과 CSS로 제작했으며, 별도 음원 파일은 사용하지 않음
 - 외부 이미지·음원·상용 에셋을 사용하지 않음
 - AI 도구와 프롬프트·활용 내역은 별도 "AI 활용 기술 문서"에 투명하게 고지
 
