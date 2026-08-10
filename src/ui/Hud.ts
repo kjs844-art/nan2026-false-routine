@@ -214,6 +214,10 @@ export class Hud {
     window.removeEventListener('keydown', this.handleKeyDown);
   }
 
+  public isWorldInputBlocked(): boolean {
+    return this.evidenceDrawerOpen;
+  }
+
   private renderEvidence(snapshot: CaseSnapshot): void {
     const found = snapshot.evidence.filter((item) => item.found);
     this.evidenceCount.textContent = `${found.length}/${snapshot.evidence.length}`;

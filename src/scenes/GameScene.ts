@@ -18,6 +18,7 @@ export type CaseSceneSnapshot = CaseSnapshot;
 
 export interface CaseHudPort {
   render(snapshot: CaseSnapshot): void;
+  isWorldInputBlocked(): boolean;
 }
 
 interface Portrait {
@@ -185,6 +186,9 @@ export class GameScene extends Phaser.Scene {
     if (event.defaultPrevented) {
       return;
     }
+    if (this.hud.isWorldInputBlocked()) {
+      return;
+    }
     const snapshot = this.state.getSnapshot();
     if (event.code === 'KeyR') {
       event.preventDefault();
@@ -242,6 +246,9 @@ export class GameScene extends Phaser.Scene {
   };
 
   private onPointerDown(pointer: Phaser.Input.Pointer): void {
+    if (this.hud.isWorldInputBlocked()) {
+      return;
+    }
     const snapshot = this.state.getSnapshot();
     const x = pointer.worldX;
     const y = pointer.worldY;
