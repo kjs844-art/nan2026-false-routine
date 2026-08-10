@@ -325,6 +325,7 @@ export class Hud {
   private setEvidenceDrawerVisible(visible: boolean): void {
     this.setVisible(this.evidenceDrawer, visible);
     this.evidenceToggle.setAttribute('aria-expanded', String(visible));
+    this.dialoguePanel.toggleAttribute('inert', visible);
   }
 
   private readonly handleKeyDown = (event: KeyboardEvent): void => {
@@ -334,6 +335,10 @@ export class Hud {
     if (event.key === 'Escape' && this.evidenceDrawerOpen) {
       event.preventDefault();
       this.toggleEvidenceDrawer(false);
+      return;
+    }
+    if (this.evidenceDrawerOpen) {
+      event.preventDefault();
       return;
     }
     if (event.key === 'Enter' && this.snapshot?.mode === 'title') {

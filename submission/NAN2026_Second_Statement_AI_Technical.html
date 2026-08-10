@@ -205,17 +205,22 @@
       <p class="small">반영: <code>CaseState</code>, <code>InterrogationEngine</code>, 콘텐츠 데이터, <code>CaseState.test.ts</code>.</p>
       <div class="prompt"><strong>P4 · 캐릭터 장면과 HUD</strong>“외부 이미지 없이 Phaser Graphics로 비 오는 경찰서 복도, 증거 보드, 취조실, 윤지안과 세 용의자의 실루엣/표정, 클릭 가능한 증거와 인물을 시각화하세요. DOM HUD에는 제목, 목표, 타이머, 증거, 대사/선택지, 결과와 키보드 접근성을 구현하세요.”</div>
       <p class="small">반영: 코드 기반 벡터 장면 <code>GameScene.ts</code>와 DOM HUD <code>Hud.ts</code>. 이미지·스프라이트·음원 파일을 도입하지 않음.</p>
+      <div class="prompt"><strong>P6 · 실제 플레이 영상 제작 및 QC</strong>“실제 Chrome 플레이 화면을 30–60초로 녹화할 때 제목 → 캐릭터 이동 → NPC/취조 선택 → AI 반응 → 결과가 모두 보이는 고정 동선과 QC 기준을 정리하세요.”</div>
+      <p class="small">반영: 실제 플레이 동선으로 <code>NAN2026_Second_Statement_Playthrough_52s.mp4</code>를 제작했습니다. 원본은 <strong>51.6초</strong>, H.264, 1280×720, 30fps이며, YouTube 제출 링크에서는 <strong>52초</strong>로 표시됩니다. 재생·해상도·코덱·첫/마지막 프레임을 확인했습니다.</p>
       <div class="rule"></div>
       <h3>Codex 서브에이전트 역할</h3>
       <table>
         <thead><tr><th>역할명</th><th>주요 요청</th><th>산출물 / 제작자 검토 지점</th></tr></thead>
         <tbody>
+          <tr><td>concept_scout</td><td>캐릭터 중심 미스터리 방향과 짧은 플레이 훅 검토</td><td>‘예측은 증거가 아니다’ 메시지와 취조실 추리 방향을 좁힘.</td></tr>
+          <tr><td>contest_research / submission_path</td><td>공식 안내·신청 폼의 빌드/소스/영상/PDF 요구사항을 읽기 전용으로 정리</td><td>공개 GitHub, 30–60초 YouTube, 게임 소개·AI PDF 체크리스트 반영.</td></tr>
           <tr><td>story_architect</td><td>스토리 바이블, 인물 관계, 범죄 진실, 표현 수위</td><td>가상 사건과 4방 수사 구조의 초안. 선정성·실제사건 유사성 점검.</td></tr>
           <tr><td>repo_architect</td><td>기존 프로젝트를 새 게임 구조로 바꾸는 최소 파일 경계</td><td>Phaser 렌더링과 순수 규칙을 분리하는 통합 방향.</td></tr>
           <tr><td>state_engine</td><td>순수 상태, 증거/대화/엔딩, Vitest</td><td><code>CaseState</code>, <code>InterrogationEngine</code>, 콘텐츠·테스트. 성공/실패 조건 검토.</td></tr>
           <tr><td>scene_builder</td><td>Phaser Graphics 장면, 인물, 상호작용, 입력</td><td><code>GameScene.ts</code>. 외부 시각 자산 미사용 확인.</td></tr>
           <tr><td>hud_builder</td><td>DOM HUD, 키보드/클릭 접근성, CSS</td><td><code>Hud.ts</code>, <code>styles.css</code>. 정보 전달과 모달 입력 충돌 검토.</td></tr>
-          <tr><td>submission_audit / media_pipeline</td><td>제출 항목·실제 플레이 영상 QA 계획</td><td>GitHub·YouTube·PDF 체크리스트와 녹화 검증 기준.</td></tr>
+          <tr><td>media_pipeline</td><td>실제 플레이 녹화 동선, 코덱·해상도·길이 QA 절차</td><td>1280×720 H.264/30fps, 51.6초 원본·YouTube 52초 검증에 반영.</td></tr>
+          <tr><td>submission_docs</td><td>게임 소개·AI 문서 구성, 링크·PDF 정합성 점검</td><td>제출용 Markdown/HTML/PDF와 최종 항목 감사에 반영.</td></tr>
           <tr><td>higgsfield_preflight</td><td>Higgsfield 읽기 전용 사전 확인</td><td>무료/과금 불확실성 확인 후 생성·배포 미사용 결정 근거.</td></tr>
         </tbody>
       </table>
