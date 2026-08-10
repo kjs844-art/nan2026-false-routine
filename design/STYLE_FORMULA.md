@@ -1,5 +1,5 @@
-# STYLE_FORMULA
+# STYLE_FORMULA — 두 번째 진술
 
-Flat vector neon noir rendered as crisp top-down museum blueprint graphics, with angular room silhouettes, thin luminous cyan contour lines, and controlled geometric shadows. Environments use near-black charcoal and blue-black violet, the player is a warm ivory and electric cyan figure, surveillance cones and predictive traces use cyan, while danger, guards, and alert states use saturated magenta and amber. Moody CCTV glow, restrained scanlines, high contrast readable silhouettes, and a consistent top-down perspective across all assets.
+Hand-drawn 2D Korean crime-thriller with clean vector shapes and restrained painterly shading, angular silhouettes and thin ink outlines, rain-muted midnight-navy police interiors and slate city exteriors, the investigator in warm ivory and saffron so she contrasts with the room, suspects in desaturated violet and wine, evidence and analysis signals in restrained cyan, tense sodium-amber practical lighting, high contrast, clean readable silhouettes, consistent side-view perspective across all gameplay assets.
 
-No external image, audio, font, or generative-media asset is required for the MVP. All visual elements are drawn procedurally in the browser and all sounds use the Web Audio API.
+외부 이미지·폰트·음원·생성형 미디어 에셋 없이 제작했다. 모든 인물, 배경, 단서, 인터랙션 효과는 Phaser Graphics와 CSS로 직접 그린 코드 기반 벡터 시각 요소다.

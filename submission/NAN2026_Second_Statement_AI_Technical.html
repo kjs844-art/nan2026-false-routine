@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NAN 2026 | 두 번째 진술 - AI 활용 기술 문서</title>
+    <style>
+      @page { size: A4; margin: 12mm; }
+      :root {
+        --ink: #171a23;
+        --muted: #5c6675;
+        --paper: #fcfdff;
+        --line: #d9e0eb;
+        --navy: #111c37;
+        --blue: #3679e5;
+        --cyan: #36c8d4;
+        --mint: #eafffb;
+        --violet: #7658e8;
+        --wine: #8f3859;
+        --gold: #b97d24;
+      }
+      * { box-sizing: border-box; }
+      html { background: #e9edf4; }
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: #e9edf4;
+        font-family: "Pretendard", "Noto Sans KR", "Malgun Gothic", Arial, sans-serif;
+        font-size: 9.9pt;
+        line-height: 1.57;
+        word-break: keep-all;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .page {
+        position: relative;
+        width: 100%;
+        min-height: 273mm;
+        margin: 0 auto 10mm;
+        padding: 13mm 14mm 16mm;
+        overflow: hidden;
+        background: var(--paper);
+        box-shadow: 0 4px 20px rgba(16, 27, 53, .10);
+      }
+      .page::after {
+        position: absolute;
+        right: 14mm;
+        bottom: 7mm;
+        color: #7b8495;
+        font-size: 8pt;
+        content: "NAN 2026 · AI 활용 기술 문서";
+      }
+      .cover {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-height: 273mm;
+        color: #f5f9ff;
+        background:
+          radial-gradient(circle at 18% 18%, rgba(54, 200, 212, .31), transparent 25%),
+          radial-gradient(circle at 86% 79%, rgba(118, 88, 232, .31), transparent 27%),
+          linear-gradient(145deg, #07101f 0%, #172750 52%, #121830 100%);
+      }
+      .cover::before {
+        position: absolute;
+        inset: 0;
+        opacity: .20;
+        background-image: radial-gradient(rgba(204,234,255,.6) 1px, transparent 1px);
+        background-size: 17px 17px;
+        content: "";
+      }
+      .cover::after { color: rgba(242,247,255,.72); content: "NAN 2026 · AI Technical Disclosure"; }
+      .cover > * { position: relative; z-index: 1; }
+      .eyebrow {
+        display: inline-flex;
+        width: fit-content;
+        align-items: center;
+        gap: 7px;
+        margin: 0 0 10px;
+        color: var(--blue);
+        font-size: 9pt;
+        font-weight: 800;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+      }
+      .cover .eyebrow { color: #a7f6fc; }
+      .eyebrow::before { width: 20px; height: 2px; background: currentColor; content: ""; }
+      h1, h2, h3, p { margin-top: 0; }
+      h1 { margin-bottom: 6px; font-size: 32pt; line-height: 1.11; letter-spacing: -.055em; }
+      .english { margin: 0; color: #a5cbff; font-size: 11pt; font-weight: 800; letter-spacing: .17em; }
+      .hook { max-width: 570px; margin: 27px 0 0; font-size: 15.5pt; font-weight: 700; line-height: 1.52; }
+      .cover-note { max-width: 580px; color: #dbe7ff; font-size: 11pt; }
+      .declaration { margin-top: 17px; padding: 13px 15px; border-left: 4px solid #70eff4; background: rgba(0, 12, 35, .32); font-size: 10.4pt; line-height: 1.65; }
+      .cover-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .cover-facts div { padding: 12px; border: 1px solid rgba(207,226,255,.25); background: rgba(1,7,23,.25); }
+      .cover-facts b, .cover-facts span { display: block; }
+      .cover-facts b { margin-bottom: 3px; color: #9ff3fa; font-size: 8.5pt; }
+      .cover-facts span { font-size: 9.8pt; font-weight: 700; }
+      h2 { margin-bottom: 13px; color: var(--navy); font-size: 19pt; letter-spacing: -.04em; }
+      h3 { margin: 0 0 7px; color: var(--navy); font-size: 11.2pt; }
+      .lead { max-width: 670px; color: #354054; font-size: 11.5pt; line-height: 1.72; }
+      .rule { height: 1px; margin: 16px 0; background: var(--line); }
+      .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      .card { padding: 12px 13px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+      .card.tint { border-color: #bbe8e9; background: #effdfe; }
+      .card.violet { border-color: #d9d0fb; background: #faf8ff; }
+      .key { display: block; margin-bottom: 3px; color: var(--blue); font-size: 8.4pt; font-weight: 800; letter-spacing: .04em; }
+      .alert { margin: 13px 0; padding: 12px 14px; border: 1px solid #c9e7e9; border-left: 4px solid var(--cyan); border-radius: 7px; background: var(--mint); color: #1e4b53; }
+      .warning { margin: 13px 0; padding: 12px 14px; border: 1px solid #f0dfbc; border-left: 4px solid var(--gold); border-radius: 7px; background: #fffaf0; color: #63471f; }
+      .facts { display: grid; grid-template-columns: 137px 1fr; margin: 0; border-top: 1px solid var(--line); }
+      .facts dt, .facts dd { min-height: 27px; margin: 0; padding: 7px 9px; border-bottom: 1px solid var(--line); }
+      .facts dt { color: var(--navy); background: #f2f5fa; font-weight: 800; }
+      .facts dd { background: #fff; }
+      table { width: 100%; border-collapse: collapse; font-size: 8.9pt; }
+      th, td { padding: 7px 8px; border: 1px solid var(--line); vertical-align: top; text-align: left; }
+      th { color: var(--navy); background: #eff4fa; font-weight: 800; }
+      .prompt {
+        margin: 9px 0;
+        padding: 10px 12px;
+        border-left: 3px solid var(--violet);
+        border-radius: 0 6px 6px 0;
+        background: #f8f6ff;
+        color: #34314f;
+        font-family: "Noto Sans KR", "Malgun Gothic", Arial, sans-serif;
+        font-size: 9.1pt;
+        line-height: 1.62;
+      }
+      .prompt strong { display: block; margin-bottom: 4px; color: #563da0; font-size: 8.4pt; letter-spacing: .04em; }
+      code { display: inline-block; padding: 1px 4px; border: 1px solid #cbd4e2; border-radius: 4px; background: #f4f6fa; color: #263654; font-family: Consolas, monospace; font-size: .92em; }
+      .tree { display: grid; gap: 6px; margin: 9px 0; }
+      .tree div { padding: 8px 10px; border-radius: 5px; background: #f3f6fa; color: #39485f; font-family: Consolas, monospace; font-size: 8.5pt; }
+      .tree div:nth-child(2) { margin-left: 15px; background: #edfafe; }
+      .tree div:nth-child(3) { margin-left: 30px; background: #f7f5ff; }
+      .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 12px 0; }
+      .flow article { position: relative; min-height: 91px; padding: 10px; border: 1px solid var(--line); border-radius: 7px; background: #fff; }
+      .flow article:not(:last-child)::after { position: absolute; top: 43px; right: -9px; z-index: 2; color: var(--blue); content: "→"; font-size: 16pt; font-weight: 800; }
+      .flow b { display: block; margin-bottom: 5px; color: var(--blue); font-size: 8.3pt; letter-spacing: .04em; }
+      .flow p { margin: 0; color: #445166; font-size: 8.5pt; line-height: 1.45; }
+      ul { margin: 6px 0 0; padding-left: 18px; }
+      li { margin: 3px 0; }
+      .source-list { display: grid; gap: 5px; margin-top: 8px; }
+      .source-list div { padding: 7px 9px; border-radius: 5px; background: #f2f5fa; color: #3f4c60; font-family: Consolas, monospace; font-size: 8.35pt; }
+      .small { color: var(--muted); font-size: 8.5pt; }
+      .footer-note { position: absolute; right: 14mm; bottom: 14mm; left: 14mm; color: #687386; font-size: 8.1pt; }
+      @media print {
+        html, body { background: #fff; }
+        .page { margin: 0; box-shadow: none; break-after: page; page-break-after: always; }
+        .page:last-child { break-after: auto; page-break-after: auto; }
+      }
+    </style>
+  </head>
+  <body>
+    <section class="page cover">
+      <div>
+        <p class="eyebrow">NAN 2026 · AI Technical Disclosure</p>
+        <h1>AI 활용 기술 문서</h1>
+        <p class="english">THE SECOND STATEMENT</p>
+        <p class="hook">AI는 제작을 돕는 도구로 사용했고,<br />게임 안에서는 외부 모델 대신 검증 가능한 상태 규칙으로 작동하게 했습니다.</p>
+        <div class="declaration"><strong>핵심 고지</strong><br />출품작 런타임에는 외부 생성형 AI, 온라인 추론 API, 사용자 데이터 수집, 계정 키가 없습니다. 취조 반응은 브라우저 안의 결정론적 <code>InterrogationEngine</code>과 명시적 게임 상태 규칙으로 계산됩니다.</div>
+      </div>
+      <div>
+        <p class="cover-note">본 문서는 제작에 사용한 AI 도구·대표 지시·병렬 보조 작업의 역할, 실제 게임 내 상태 모델, 자산·라이선스 경계를 투명하게 기록합니다.</p>
+        <div class="cover-facts">
+          <div><b>AI 사용 범위</b><span>기획·코드 초안·검증·문서</span></div>
+          <div><b>런타임 AI API</b><span>사용하지 않음</span></div>
+          <div><b>외부 자산</b><span>사용하지 않음</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page">
+      <p class="eyebrow">01 · Scope & Tooling</p>
+      <h2>출품작과 AI 활용 범위</h2>
+      <dl class="facts">
+        <dt>작품명</dt><dd><strong>두 번째 진술 (The Second Statement)</strong></dd>
+        <dt>형식</dt><dd>데스크톱 브라우저용 2D 캐릭터 취조·추리 어드벤처</dd>
+        <dt>AI 활용 목적</dt><dd>스토리 및 범위 설계, TypeScript/Phaser 코드 초안, 테스트 관점, 제출 문서 초안, 품질 점검 보조</dd>
+        <dt>제작자 역할</dt><dd>최종 서사·표현 수위·게임 규칙·자산 사용 여부·소스 수정·빌드/플레이 검증·제출물 선택을 검토하고 결정</dd>
+        <dt>런타임 외부 AI</dt><dd><strong>사용하지 않음.</strong> 외부 생성형 모델, 클라우드 추론, API 키, 계정 연결, 개인 데이터 전송이 없음.</dd>
+      </dl>
+      <div class="alert"><strong>왜 외부 AI를 연결하지 않았는가?</strong><br />이 작품은 ‘예측은 증거가 아니다’라는 주제를 다룹니다. 그러므로 플레이어가 재현 가능하게 검증할 수 있도록, 진술 변화와 성공 조건을 외부 블랙박스 결과가 아닌 명시적인 상태·증거 규칙으로 구현했습니다.</div>
+      <h3>사용한 도구 및 반영 범위</h3>
+      <table>
+        <thead><tr><th style="width:20%">도구 / 환경</th><th style="width:32%">활용 목적</th><th style="width:28%">최종 출품물 반영</th><th style="width:20%">경계</th></tr></thead>
+        <tbody>
+          <tr><td><strong>OpenAI Codex</strong></td><td>게임 기획 정리, TypeScript/Phaser 코드 초안, 상태 테스트, 문서·검증 절차 초안</td><td>제작자가 검토·수정한 코드와 문서</td><td>외부 런타임 호출 없음</td></tr>
+          <tr><td><strong>Codex 서브에이전트</strong></td><td>스토리, 저장소 구조, 순수 상태, 장면, HUD, 제출 요건, 영상 QA를 병렬 보조</td><td>역할별 산출물을 제작자가 통합·검토</td><td>아래 역할·대표 지시 공개</td></tr>
+          <tr><td><strong>Game Studio 가이드</strong></td><td>Phaser 2D 구조, DOM HUD 분리, 플레이테스트 체크리스트 참고</td><td>구현 원칙과 테스트 계획</td><td>외부 게임 자산 생성·반입 없음</td></tr>
+          <tr><td><strong>Higgsfield Game Generation CLI</strong></td><td>CLI 도움말·이미지 모델 계약·배포 가능 여부를 읽기 전용으로 사전 확인</td><td>없음</td><td><strong>생성·배포·게시·결제·크레딧 사용 없음</strong></td></tr>
+          <tr><td><strong>GitHub / GitHub Pages</strong></td><td>소스 공개, 커밋 이력, 정적 웹 빌드 배포</td><td>플레이 가능한 링크와 전체 소스</td><td>AI 생성 도구가 아닌 버전관리·호스팅</td></tr>
+        </tbody>
+      </table>
+      <div class="warning"><strong>Higgsfield 사용 투명성:</strong> 무료 또는 크레딧 소모 여부를 확정할 수 없었기 때문에, Higgsfield로 이미지·영상·음성·게임을 생성하지 않았습니다. CLI/도움말을 읽기 전용으로 확인한 것 외에 배포·마켓 게시·결제도 실행하지 않았습니다.</div>
+    </section>
+
+    <section class="page">
+      <p class="eyebrow">02 · Prompts & Parallel Work</p>
+      <h2>대표 제작 지시와 보조 작업 기록</h2>
+      <p class="lead">아래는 제작에 사용한 대표 지시를 이해 가능한 길이로 정리한 것입니다. 시스템 지침, 인증 정보, 개인 정보는 포함하지 않았습니다. 모든 결과는 그대로 사용하지 않고 제작자가 서사·범위·권리 측면에서 검토했습니다.</p>
+      <div class="prompt"><strong>P1 · 스토리 설계</strong>“새 NAN 2026용 캐릭터 중심 2D 취조실 미스터리의 상세 story bible 초안을 만드세요. 불륜 사건이 배경인 살인·실종·누명·취조실 추리를 다루되, 선정적으로 묘사하지 말고 성인 범죄 스릴러로 구성하세요. 주인공/희생자/실종자/용의자, 실제 범행의 진실, 인물별 비밀과 동기, 짧은 플레이 시연 장면까지 정리하세요.”</div>
+      <p class="small">반영: 해진시, 한하린 사망·이태준 실종·김서연 누명·박도현의 비자금/증거조작이라는 가상 사건. ‘감정은 동기가 될 수 있어도 증거는 아니다’라는 방향으로 수정·확정.</p>
+      <div class="prompt"><strong>P2 · 범위 축소와 플레이 루프</strong>“4개 방, 5개 증거, 3단계 취조 선택, 성공/실패/재시작, 30초 시연 동선으로 줄인 구현 가능한 콘텐츠 패킷을 정리하세요.”</div>
+      <p class="small">반영: 복도·증거 보드 → 서연 → 태준 → 도현의 4방 루프와 CCTV → 출입 기록 → 메타데이터 → 원본 백업의 증거 흐름.</p>
+      <div class="prompt"><strong>P3 · 순수 상태와 테스트</strong>“Phaser 의존 없이 4방, 5개 증거, 선택 분기, 성공/실패/재시작/타이머를 구현하는 순수 게임 상태를 작성하고 Vitest로 검증하세요.”</div>
+      <p class="small">반영: <code>CaseState</code>, <code>InterrogationEngine</code>, 콘텐츠 데이터, <code>CaseState.test.ts</code>.</p>
+      <div class="prompt"><strong>P4 · 캐릭터 장면과 HUD</strong>“외부 이미지 없이 Phaser Graphics로 비 오는 경찰서 복도, 증거 보드, 취조실, 윤지안과 세 용의자의 실루엣/표정, 클릭 가능한 증거와 인물을 시각화하세요. DOM HUD에는 제목, 목표, 타이머, 증거, 대사/선택지, 결과와 키보드 접근성을 구현하세요.”</div>
+      <p class="small">반영: 코드 기반 벡터 장면 <code>GameScene.ts</code>와 DOM HUD <code>Hud.ts</code>. 이미지·스프라이트·음원 파일을 도입하지 않음.</p>
+      <div class="rule"></div>
+      <h3>Codex 서브에이전트 역할</h3>
+      <table>
+        <thead><tr><th>역할명</th><th>주요 요청</th><th>산출물 / 제작자 검토 지점</th></tr></thead>
+        <tbody>
+          <tr><td>story_architect</td><td>스토리 바이블, 인물 관계, 범죄 진실, 표현 수위</td><td>가상 사건과 4방 수사 구조의 초안. 선정성·실제사건 유사성 점검.</td></tr>
+          <tr><td>repo_architect</td><td>기존 프로젝트를 새 게임 구조로 바꾸는 최소 파일 경계</td><td>Phaser 렌더링과 순수 규칙을 분리하는 통합 방향.</td></tr>
+          <tr><td>state_engine</td><td>순수 상태, 증거/대화/엔딩, Vitest</td><td><code>CaseState</code>, <code>InterrogationEngine</code>, 콘텐츠·테스트. 성공/실패 조건 검토.</td></tr>
+          <tr><td>scene_builder</td><td>Phaser Graphics 장면, 인물, 상호작용, 입력</td><td><code>GameScene.ts</code>. 외부 시각 자산 미사용 확인.</td></tr>
+          <tr><td>hud_builder</td><td>DOM HUD, 키보드/클릭 접근성, CSS</td><td><code>Hud.ts</code>, <code>styles.css</code>. 정보 전달과 모달 입력 충돌 검토.</td></tr>
+          <tr><td>submission_audit / media_pipeline</td><td>제출 항목·실제 플레이 영상 QA 계획</td><td>GitHub·YouTube·PDF 체크리스트와 녹화 검증 기준.</td></tr>
+          <tr><td>higgsfield_preflight</td><td>Higgsfield 읽기 전용 사전 확인</td><td>무료/과금 불확실성 확인 후 생성·배포 미사용 결정 근거.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="page">
+      <p class="eyebrow">03 · In-game Model</p>
+      <h2>게임 안의 ‘AI’는 외부 모델이 아닌 결정론적 상태 모델입니다</h2>
+      <div class="alert"><strong>중요한 구분:</strong> 개발 과정에서 생성형 AI를 보조 도구로 사용한 것과, 게임 런타임의 <code>InterrogationEngine</code>은 별개입니다. 후자는 네트워크에 연결하지 않는 규칙 기반 수치 모델이며, 실제 사람의 유·무죄를 판단하거나 학습하지 않습니다.</div>
+      <div class="flow">
+        <article><b>01 · INPUT</b><p>증거 확보 여부, 플레이어의 질문/증거 공개 순서, 현재 방과 선택지</p></article>
+        <article><b>02 · UPDATE</b><p>태준·도현의 신뢰·공포·죄책감·증거 압박을 증거 효과표로 갱신</p></article>
+        <article><b>03 · POSTURE</b><p>경계·흔들림·협조·붕괴 중 현재 태도를 계산</p></article>
+        <article><b>04 · OUTPUT</b><p>대사 분기, 해금, 시각 표정 반응, 성공/실패 결과</p></article>
+      </div>
+      <h3>실제 코드 구조</h3>
+      <div class="tree">
+        <div>src/game/content/case.ts — 한국어 사건 콘텐츠, 증거·방·핫스폿·선택지</div>
+        <div>src/game/CaseState.ts — title / explore / dialogue / result 상태, 타이머·실수·해금·엔딩</div>
+        <div>src/game/InterrogationEngine.ts — 두 용의자의 수치·태도 계산과 증거 효과표</div>
+      </div>
+      <div class="grid-2">
+        <article class="card tint">
+          <span class="key">입력 상태</span>
+          <ul>
+            <li>증거: 머리핀, CCTV, 서비스 출입 기록, 계약서 메타데이터, 원본 음성 백업</li>
+            <li>태준·도현별 <strong>trust / fear / guilt / evidencePressure</strong> (0–100으로 제한)</li>
+            <li>서연 알리바이 확인, 오답 누적, 남은 시간</li>
+          </ul>
+        </article>
+        <article class="card violet">
+          <span class="key">출력 상태</span>
+          <ul>
+            <li><strong>guarded</strong> / <strong>wavering</strong> / <strong>cooperative</strong> / <strong>broken</strong> 태도</li>
+            <li>증거·방·대화 해금, HUD의 대사와 선택지, Phaser 장면의 표정 반응</li>
+            <li>진엔딩, 잘못된 종결, 시간 초과</li>
+          </ul>
+        </article>
+      </div>
+      <div class="rule"></div>
+      <h3>핵심 판정의 예</h3>
+      <table>
+        <thead><tr><th>대상</th><th>증거 효과</th><th>해금/판정 기준</th></tr></thead>
+        <tbody>
+          <tr><td>이태준</td><td>서비스 출입 기록과 메타데이터가 공포·죄책감·증거 압박을 올리고, 메타데이터는 신뢰도 일부 올립니다.</td><td>증거 압박 ≥ 50, 공포 ≥ 70, 경계 상태가 아닐 때 원본 음성 백업을 넘깁니다.</td></tr>
+          <tr><td>박도현</td><td>서비스 출입 기록과 원본 음성 백업이 공포·죄책감·증거 압박을 올립니다.</td><td>증거 압박 ≥ 64 및 공포+죄책감 ≥ 145일 때 ‘붕괴’ 상태가 됩니다.</td></tr>
+          <tr><td>사건 전체</td><td>서연의 CCTV 알리바이, 메타데이터, 태준의 백업, 도현 대면을 명시적 순서 규칙으로 확인합니다.</td><td>근거 없는 감정 추궁은 실수로 누적되고, 2회 또는 즉시 실패 선택/480초 경과 시 실패합니다.</td></tr>
+        </tbody>
+      </table>
+      <p class="small">수치와 임계값은 <code>src/game/InterrogationEngine.ts</code>에 공개되어 있으며, 런타임에 변하는 모델 가중치·네트워크 요청·개인화 학습은 없습니다.</p>
+    </section>
+
+    <section class="page">
+      <p class="eyebrow">04 · Verification, Rights & Limits</p>
+      <h2>검증 가능성, 권리, 한계</h2>
+      <div class="grid-2">
+        <div>
+          <h3>상태 테스트 범위</h3>
+          <div class="card">
+            <ul>
+              <li>시작 상태와 완전 재시작 초기화</li>
+              <li>서연 알리바이 전에는 태준 보호 취조실이 잠기는지</li>
+              <li>5개 증거 진엔딩 경로가 성공하는지</li>
+              <li>근거 없는 감정 추궁 2회가 실패하는지</li>
+              <li>480초 시간 초과 후 새로고침 없이 다시 시작되는지</li>
+            </ul>
+          </div>
+          <p class="small">테스트 파일: <code>src/game/CaseState.test.ts</code>. 렌더링과 분리된 규칙을 Vitest로 확인합니다.</p>
+        </div>
+        <div>
+          <h3>재현 절차</h3>
+          <div class="card">
+            <ol style="margin:0; padding-left:18px;">
+              <li>공개 저장소를 내려받고 의존성을 설치합니다.</li>
+              <li><code>npm run test</code>로 상태 테스트를 실행합니다.</li>
+              <li><code>npm run build</code>로 정적 빌드를 만듭니다.</li>
+              <li><code>npm run dev</code> 또는 배포 URL에서 키보드/클릭 플레이를 확인합니다.</li>
+            </ol>
+          </div>
+          <p class="small">사용 기술: Phaser 3, TypeScript, Vite, Vitest. 최종 GitHub 저장소와 커밋 이력은 제출 링크에 공개합니다.</p>
+        </div>
+      </div>
+      <div class="rule"></div>
+      <h3>자산·오픈소스·라이선스</h3>
+      <table>
+        <thead><tr><th>항목</th><th>실제 사용 방식</th><th>출처 / 권리 경계</th></tr></thead>
+        <tbody>
+          <tr><td>Phaser 3</td><td>2D 캔버스 렌더링, 입력, 장면 구동</td><td>npm <code>phaser</code> 패키지 · MIT License</td></tr>
+          <tr><td>TypeScript</td><td>게임 상태·장면·HUD 코드</td><td>Apache License 2.0</td></tr>
+          <tr><td>Vite / Vitest</td><td>웹 빌드 및 순수 상태 테스트</td><td>MIT License</td></tr>
+          <tr><td>캐릭터·배경·증거·UI</td><td>Phaser Graphics 벡터 도형과 CSS로 직접 구성</td><td>외부 이미지·스프라이트·폰트·상용 에셋 사용 안 함</td></tr>
+          <tr><td>소리·음성</td><td>런타임 오디오 파일 미포함</td><td>외부 음원·샘플·실제 음성 사용 안 함. ‘원본 음성 백업’은 서사상의 텍스트 증거임</td></tr>
+        </tbody>
+      </table>
+      <div class="warning"><strong>안전·한계 고지:</strong> 이 게임은 완전히 가공된 사건을 다룹니다. ‘AI 위험도 86%’는 예측의 편향을 비판하기 위한 서사 장치이며, 실제 범죄 수사, 개인 평가, 의료·법률·채용 등 현실의 의사결정에 사용할 수 없습니다.</div>
+      <h3>최종 소스 근거</h3>
+      <div class="source-list">
+        <div>design/assets.csv — 코드 기반 벡터 자산 목록 및 스타일 규칙</div>
+        <div>src/game/content/case.ts — 사건 콘텐츠·증거·핫스폿·선택지</div>
+        <div>src/game/CaseState.ts · src/game/InterrogationEngine.ts — 상태/판정</div>
+        <div>src/scenes/GameScene.ts · src/ui/Hud.ts — Phaser 장면과 DOM HUD</div>
+        <div>src/game/CaseState.test.ts — 재시작·해금·진엔딩·실패·타이머 테스트</div>
+      </div>
+      <p class="footer-note">문서 버전: 2026-08-10 · 이 문서는 실제 최종 소스, 빌드, 제출 링크와 함께 대조한 뒤 PDF로 출력합니다.</p>
+    </section>
+  </body>
+</html>

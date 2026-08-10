@@ -1,11 +1,21 @@
+# STYLE_FORMULA="hand-drawn 2D Korean crime-thriller with clean vector shapes and restrained painterly shading, angular silhouettes and thin ink outlines, rain-muted midnight-navy police interiors and slate city exteriors, the investigator in warm ivory and saffron so she contrasts with the room, suspects in desaturated violet and wine, evidence and analysis signals in restrained cyan, tense sodium-amber practical lighting, high contrast, clean readable silhouettes, consistent side-view perspective across all gameplay assets"
 id,role,type,description,size/ratio,style line ref,source
-museum-grid,playfield background,procedural vector,near-black museum floor grid with rooms and walls,16:9,STYLE_FORMULA,generate
-player,player marker,procedural vector,warm ivory infiltrator marker with cyan edge light,1:1,STYLE_FORMULA,generate
-guard,enemy marker,procedural vector,magenta security drone with amber search core,1:1,STYLE_FORMULA,generate
-core,objective pickup,procedural vector,glowing cyan memory core sealed in a vault,1:1,STYLE_FORMULA,generate
-exit,objective marker,procedural vector,cyan extraction gate with chevron light,1:1,STYLE_FORMULA,generate
-decoy,player ability marker,procedural vector,orange false-footprint beacon with scan ripple,1:1,STYLE_FORMULA,generate
-prediction,ai prediction overlay,procedural vector,amber prediction target footprint with probability ring,1:1,STYLE_FORMULA,generate
-vision,guard danger overlay,procedural vector,magenta line-of-sight beam with low-opacity scan texture,16:9,STYLE_FORMULA,generate
-hud,dom HUD,css interface,cyan and magenta monospace surveillance console with compact status chips,16:9,STYLE_FORMULA,generate
-ui-sfx,interaction feedback,web audio oscillator,short synthesized step alert and success tones,1:1,STYLE_FORMULA,generate
+rain-exterior,title scene background,procedural vector,night rain over a fictional Korean police station entrance,16:9,SF1,procedural-code
+police-corridor,exploration background,procedural vector,side-view investigation division corridor with frosted doors and evidence-board alcove,16:9,SF1,procedural-code
+evidence-board,interactive environment,procedural vector,case board with five physical evidence slots and pinned incident timeline,16:9,SF1,procedural-code
+interrogation-room,dialogue background,procedural vector,side-view interview room with table lamp two chairs one-way mirror and rain-streaked window,16:9,SF1,procedural-code
+yoon-jian,playable investigator sprite,procedural vector,full-body young Korean investigator in ivory shirt saffron coat and dark slacks,1:1,SF1,procedural-code
+kim-seoyeon,suspect character sprite,procedural vector,full-body composed wife in muted violet cardigan with tired guarded posture,1:1,SF1,procedural-code
+lee-taejun,witness character sprite,procedural vector,full-body anxious culture-foundation employee in navy suit with loosened tie,1:1,SF1,procedural-code
+park-dohyun,antagonist character sprite,procedural vector,full-body polished executive in wine-toned suit with controlled posture,1:1,SF1,procedural-code
+han-harin,victim memory portrait,procedural vector,framed portrait of a thoughtful photographer with camera strap and cyan evidence glow,1:1,SF1,procedural-code
+hairpin,evidence prop,procedural vector,gold hairpin with dust trace and tagged evidence marker,1:1,SF1,procedural-code
+cctv,evidence prop,procedural vector,CCTV still with a clearly separated 20:08 exit timestamp panel,1:1,SF1,procedural-code
+access-log,evidence prop,procedural vector,employee access-card record with 20:26 service-door entry,1:1,SF1,procedural-code
+metadata,evidence prop,procedural vector,contract document and digital signature metadata highlighted as a clue,1:1,SF1,procedural-code
+audio-backup,evidence prop,procedural vector,cloud audio recorder waveform with recovered original recording indicator,1:1,SF1,procedural-code
+ai-readout,forensic feedback overlay,procedural vector,restrained cyan investigative model readout showing probability and evidence conflict,16:9,SF1,procedural-code
+hud,DOM game interface,CSS interface,low-chrome Korean crime-thriller objective timer and evidence counter that leaves the playfield clear,16:9,SF1,procedural-code
+choice-panel,DOM dialogue interface,CSS interface,three evidence-led interview choices with keyboard and touch affordances,16:9,SF1,procedural-code
+ambient-audio,atmosphere audio,Web Audio synthesis,soft rain room-tone and occasional fluorescent hum with no external samples,1:1,SF1,procedural-code
+ui-sfx,interaction feedback,Web Audio synthesis,short evidence click incorrect pressure and case-solved tones with no external samples,1:1,SF1,procedural-code
